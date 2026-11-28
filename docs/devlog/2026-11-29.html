@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>閑話休題：今のスタジオを、そのまま持ち帰る | VRAS 開発日記</title>
+  <meta name="description" content="VRASで現在のスタジオ状態をモデルなしVBG 2.2として保存・適用する既存機能を紹介します。">
+  <meta name="devlog:type" content="feature-spotlight">
+  <meta name="devlog:feature" content="static-studio-state-vbg-save-restore">
+  <link rel="canonical" href="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-11-29.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VRAS - VR AVATAR STUDIO -">
+  <meta property="og:title" content="閑話休題：今のスタジオを、そのまま持ち帰る | VRAS 開発日記">
+  <meta property="og:description" content="現在のスタジオ状態をモデルなしVBG 2.2として保存・適用する既存機能を紹介します。">
+  <meta property="og:url" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-11-29.html">
+  <meta property="og:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-11-29-comic.png">
+  <meta property="og:image:width" content="1243">
+  <meta property="og:image:height" content="1265">
+  <meta property="og:image:alt" content="ろひとルミナが、静的Studio Stateを次の日へ持ち帰る4コマ漫画">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="閑話休題：今のスタジオを、そのまま持ち帰る">
+  <meta name="twitter:description" content="現在のスタジオ状態をモデルなしVBG 2.2として保存・適用する既存機能を紹介します。">
+  <meta name="twitter:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-11-29-comic.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav"><a class="brand" href="../">VRAS</a><nav class="nav-links"><a href="../">トップ</a><a href="./">開発日記</a></nav></div></header>
+<main class="container"><article class="article">
+  <div class="eyebrow">2026.11.29 / Feature Spotlight</div>
+  <h1>閑話休題：今のスタジオを、そのまま持ち帰る</h1>
+  <p class="lead">現在のスタジオ状態を、次の作業へ静かにつなげる既存機能の紹介です。</p>
+  <div class="notice">集計期間は2026-11-28 03:00:00 JSTから2026-11-29 02:59:59 JSTまで、対象はViewerの <code>main</code> です。集計終了時点のHEADは <code>b3b65a0902e523e41f33cab99744de3ff6474619</code>、対象コミットは0件です。未コミット差分は期間内の実装事実を確定できないため実績に含めていません。本記事は既存機能の紹介です。</div>
+  <p class="article-image"><img src="../assets/images/devlog-2026-11-29-comic.png" alt="ろひとルミナが、静的Studio Stateを次の日へ持ち帰る4コマ漫画" width="1243" height="1265" style="max-width: 100%; height: auto;"></p>
+  <div class="share-actions"><a class="button x-share" href="https://x.com/intent/tweet?text=%E9%96%91%E8%A9%B1%E4%BC%91%E9%A1%8C%EF%BC%9A%E4%BB%8A%E3%81%AE%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%AA%E3%82%92%E3%80%81%E3%81%9D%E3%81%AE%E3%81%BE%E3%81%BE%E6%8C%81%E3%81%A1%E5%B8%B0%E3%82%8B&amp;url=https%3A%2F%2Frohi-sketchbook.github.io%2Fvr-avatar-viewer-site%2Fdocs%2Fdevlog%2F2026-11-29.html&amp;hashtags=VRAvatarStudio%2CVRChat" target="_blank" rel="noopener noreferrer" aria-label="この記事をXで共有する"><span aria-hidden="true">𝕏</span> Xで共有</a></div>
+  <h2>その場の景色を、次回へ</h2>
+  <p>VRASでは、いま整えたスタジオの状態をモデルなしのVBG 2.2として保存できます。背景そのものを差し替えるためだけのものではなく、現在のEnvironment Sourceと環境設定を、次に呼び戻すための静的なStudio Stateです。</p>
+  <h2>保存先と役割を分ける</h2>
+  <p>新しい静的Studio Stateは <code>UserData/Backgrounds</code> に保存します。旧VSPは移行読み込みのための互換経路であり、新しい独立 <code>.vsp</code> を出力する仕組みではありません。時間とともに変化する演出はVAS、静かな一場面の状態はVBGという役割分担です。</p>
+  <h2>参照できるものだけを呼び戻す</h2>
+  <p>選択したSkyboxは画像実体を複製せず、安定した参照として保存します。参照先が欠けている場合は一部だけを適用せず、適用前の状態へ戻す方針です。見た目だけを無理に再現するのではなく、次の作業へ安全につなげます。</p>
+  <h2>4コマの話</h2>
+  <p>ろひが帰り際に、今夜のスタジオをそのまま残せないかと名残惜しみます。ルミナが「景色の設計をしまっておける」と小さな保存箱を示し、翌日に同じ雰囲気が戻ることを見せます。最後は、動く演出ではなく「この一場面」を持ち帰るという、静かな締めです。</p>
+  <h2>まとめ</h2>
+  <p>今回は進捗報告ではなく、現在のスタジオ状態をモデルなしVBG 2.2として保存・適用できる既存機能の紹介でした。整えた環境を次の作業へつなぐために、VBGとVAS、旧VSPの役割を分けています。</p>
+</article></main>
+<footer class="site-footer"><div class="container">© 2026 VRAS - VR AVATAR STUDIO - / ろひのらくがき帳</div></footer>
+</body>
+</html>
