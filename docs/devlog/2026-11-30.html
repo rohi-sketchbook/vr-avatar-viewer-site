@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>閑話休題：鏡を、見たい場所へ連れてくる | VRAS 開発日記</title>
+  <meta name="description" content="VRASで鏡をデスクトップから移動・回転し、アバターの見え方を確認しやすくする既存機能を紹介します。">
+  <meta name="devlog:type" content="feature-spotlight">
+  <meta name="devlog:feature" content="desktop-mirror-direct-manipulation">
+  <link rel="canonical" href="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-11-30.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VRAS - VR AVATAR STUDIO -">
+  <meta property="og:title" content="閑話休題：鏡を、見たい場所へ連れてくる | VRAS 開発日記">
+  <meta property="og:description" content="鏡をデスクトップから移動・回転し、アバターの見え方を確認しやすくする既存機能を紹介します。">
+  <meta property="og:url" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-11-30.html">
+  <meta property="og:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-11-30-comic.png">
+  <meta property="og:image:width" content="1223">
+  <meta property="og:image:height" content="1286">
+  <meta property="og:image:alt" content="ろひとルミナが、鏡を近づけて向きを合わせる4コマ漫画">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="閑話休題：鏡を、見たい場所へ連れてくる">
+  <meta name="twitter:description" content="鏡をデスクトップから移動・回転し、アバターの見え方を確認しやすくする既存機能を紹介します。">
+  <meta name="twitter:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-11-30-comic.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav"><a class="brand" href="../">VRAS</a><nav class="nav-links"><a href="../">トップ</a><a href="./">開発日記</a></nav></div></header>
+<main class="container"><article class="article">
+  <div class="eyebrow">2026.11.30 / Feature Spotlight</div>
+  <h1>閑話休題：鏡を、見たい場所へ連れてくる</h1>
+  <p class="lead">鏡を自分の視線へ寄せ、表情や衣装を落ち着いて確かめる既存機能の紹介です。</p>
+  <div class="notice">今回は、前日と比べて有意な開発進展を確認できなかったため、現行実装の機能紹介へ切り替えました。集計期間は2026-11-29 03:00:00 JSTから2026-11-30 02:59:59 JSTまで、対象はViewerの <code>main</code> です。集計終了時点のHEADは <code>b3b65a0902e523e41f33cab99744de3ff6474619</code>、対象コミットは0件です。未コミット差分は期間内の実装事実を確定できないため実績に含めていません。紹介内容は現行実装で確認できた鏡のDesktop操作に基づきます。</div>
+  <p class="article-image"><img src="../assets/images/devlog-2026-11-30-comic.png" alt="ろひとルミナが、鏡を近づけて向きを合わせる4コマ漫画" width="1223" height="1286" style="max-width: 100%; height: auto;"></p>
+  <div class="share-actions"><a class="button x-share" href="https://x.com/intent/tweet?text=%E9%96%91%E8%A9%B1%E4%BC%91%E9%A1%8C%EF%BC%9A%E9%8F%A1%E3%82%92%E3%80%81%E8%A6%8B%E3%81%9F%E3%81%84%E5%A0%B4%E6%89%80%E3%81%B8%E9%80%A3%E3%82%8C%E3%81%A6%E3%81%8F%E3%82%8B&amp;url=https%3A%2F%2Frohi-sketchbook.github.io%2Fvr-avatar-viewer-site%2Fdocs%2Fdevlog%2F2026-11-30.html&amp;hashtags=VRAvatarStudio%2CVRChat" target="_blank" rel="noopener noreferrer" aria-label="この記事をXで共有する"><span aria-hidden="true">𝕏</span> Xで共有</a></div>
+  <h2>鏡を確認しやすい位置へ</h2>
+  <p>VRASでは鏡もスタジオ内の機材として扱います。Desktopモードでは、鏡をマウスの左ドラッグで移動し、右ドラッグで回転できます。表情、姿勢、衣装の見え方を確認したいとき、鏡へ歩み寄るだけでなく、見たい位置と角度へ鏡を寄せられます。</p>
+  <h2>視線に合わせて整える</h2>
+  <p>鏡が遠い、少し斜めを向いている、といった小さな不便は、確認のたびに視点を大きく動かす理由になります。鏡の位置と向きを直接整えられれば、いま見ているアバターの近くで、耳や眼鏡、衣装などの見え方を落ち着いて確かめられます。</p>
+  <h2>撮影そのものとは別の道具</h2>
+  <p>鏡はアバターを変更したり、映像を記録したりする機能ではありません。スタジオでの見え方を確認するための道具です。最終的なスクリーンショットや撮影カメラとは役割を分け、準備中の「ここを見たい」を支えます。</p>
+  <h2>4コマの話</h2>
+  <p>遠い鏡を見ていたろひに、ルミナが左ドラッグで鏡を近づけ、右ドラッグで向きを合わせる様子を見せます。最後は、ろひが自分から鏡へ移動しなくても確認できることに気づく、道具を手元へ連れてくる小さな寸劇です。</p>
+  <h2>まとめ</h2>
+  <p>今回は進捗報告ではなく、Desktopモードで鏡を左ドラッグで移動し、右ドラッグで回転できる既存機能の紹介でした。確認したい見え方に合わせて、鏡をスタジオの中で扱えます。</p>
+</article></main>
+<footer class="site-footer"><div class="container">© 2026 VRAS - VR AVATAR STUDIO - / ろひのらくがき帳</div></footer>
+</body>
+</html>
