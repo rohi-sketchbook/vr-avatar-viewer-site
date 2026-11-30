@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>迷わないために、設計の地図をつないだ日 | VRAS 開発日記</title>
+  <meta name="description" content="VRASの要件、横断設計、総合テスト仕様を結び、実装・責務・確認入口を追いやすくした記録です。">
+  <meta name="devlog:type" content="development">
+  <link rel="canonical" href="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-01.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VRAS - VR AVATAR STUDIO -">
+  <meta property="og:title" content="迷わないために、設計の地図をつないだ日 | VRAS 開発日記">
+  <meta property="og:description" content="要件、横断設計、総合テスト仕様を結び、VRASの実装・責務・確認入口を追いやすくした記録です。">
+  <meta property="og:url" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-01.html">
+  <meta property="og:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-01-comic.png">
+  <meta property="og:image:width" content="1312">
+  <meta property="og:image:height" content="1199">
+  <meta property="og:image:alt" content="ろひとルミナが、要件・設計・確認入口を地図のようにつなぐ4コマ漫画">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="迷わないために、設計の地図をつないだ日">
+  <meta name="twitter:description" content="要件、横断設計、総合テスト仕様を結び、VRASの実装・責務・確認入口を追いやすくした記録です。">
+  <meta name="twitter:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-01-comic.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav"><a class="brand" href="../">VRAS</a><nav class="nav-links"><a href="../">トップ</a><a href="./">開発日記</a></nav></div></header>
+<main class="container"><article class="article">
+  <div class="eyebrow">2026.12.01 / Development Log</div>
+  <h1>迷わないために、設計の地図をつないだ日</h1>
+  <p class="lead">VRASの設計資料を「読むための地図」として整え、実装・責務・確認入口を追いやすくした記録です。</p>
+  <div class="notice">今回は通常の開発進捗回です。集計期間は2026-11-30 03:00:00 JSTから2026-12-01 02:59:59 JSTまで、対象はViewerの <code>main</code> です。集計終了時点のHEADは <code>888f754bbba9f267eeea03ee492cb971bf355868</code>、対象コミットは1件です。未コミットのScene差分は期間内の実装事実を確定できないため実績に含めていません。</div>
+  <p class="article-image"><img src="../assets/images/devlog-2026-12-01-comic.png" alt="ろひとルミナが、要件・設計・確認入口を地図のようにつなぐ4コマ漫画" width="1312" height="1199" style="max-width: 100%; height: auto;"></p>
+  <div class="share-actions"><a class="button x-share" href="https://x.com/intent/tweet?text=%E8%BF%B7%E3%82%8F%E3%81%AA%E3%81%84%E3%81%9F%E3%82%81%E3%81%AB%E3%80%81%E8%A8%AD%E8%A8%88%E3%81%AE%E5%9C%B0%E5%9B%B3%E3%82%92%E3%81%A4%E3%81%AA%E3%81%84%E3%81%A0%E6%97%A5&amp;url=https%3A%2F%2Frohi-sketchbook.github.io%2Fvr-avatar-viewer-site%2Fdocs%2Fdevlog%2F2026-12-01.html&amp;hashtags=VRAvatarStudio%2CVRChat" target="_blank" rel="noopener noreferrer" aria-label="この記事をXで共有する"><span aria-hidden="true">𝕏</span> Xで共有</a></div>
+  <h2>今日整えたこと</h2>
+  <p>要件定義、基本設計、処理フロー、状態・ライフサイクル、データ永続化、エラー処理、性能、安全、依存・互換性、総合テスト仕様を追加・更新しました。要件トレーサビリティ表では、57件の要件それぞれから、代表となる設計参照、実装または運用の入口、総合テストのシナリオIDへたどれるようにしています。</p>
+  <h2>なぜ地図が要るのか</h2>
+  <p>VRASはDesktopとPCVR、アバター・背景・撮影・形式変換など、複数の責務が交わるスタジオです。例えば読み込みの不具合を確認するとき、画面だけを見るのではなく、入力、変換、正式成果物、Loader、管理対象、UI通知という経路を追う必要があります。設計資料は、その経路と境界を先に見つけるための入口になります。</p>
+  <h2>「対応」と「確認済み」を混同しない</h2>
+  <p>今回の資料は初版・レビュー前です。要件表に代表実装やテスト候補を結んでも、それは受入完了や動作保証を示すものではありません。特に受入判定は未実施として明記し、今後の変更時に対象テストと証跡を選び直せる形にしました。</p>
+  <h2>ほかにも進んだこと</h2>
+  <p>セキュリティ、性能、エラー処理、依存・互換性といった横断的な観点も、個別機能の説明から分けて参照できるようにしました。これにより、例えば外部入力や非同期処理を扱う変更でも、機能だけでなく守るべき境界を確認しやすくなります。</p>
+  <h2>4コマの話</h2>
+  <p>散らばった情報を前にしたろひが、ルミナと一緒に「要件→設計→確認入口」を結んだ地図を作る場面にしました。最後は、答えを一枚の資料へ固定するのではなく、迷ったときに戻れる入口ができた、という締めです。</p>
+  <h2>まとめ</h2>
+  <p>集計期間中の1コミットで、VRASの要件・設計・テスト入口をつなぐ文書群を整備しました。これは新機能の完成報告ではなく、既存の事実と未確認の受入判定を分けながら、次の開発と検証を追えるようにするための基盤です。</p>
+</article></main>
+<footer class="site-footer"><div class="container">© 2026 VRAS - VR AVATAR STUDIO - / ろひのらくがき帳</div></footer>
+</body>
+</html>
