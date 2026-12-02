@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>閑話休題：写したい景色だけを、フレームに | VRAS 開発日記</title>
+  <meta name="description" content="撮影時のViewer補助表示を保存画像に混ぜず、撮影後に状態を戻すVRASの既存の仕組みを紹介するスポットライト回です。">
+  <meta name="devlog:type" content="feature-spotlight">
+  <meta name="devlog:feature" content="capture-guide-isolation-and-state-restoration">
+  <link rel="canonical" href="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-03.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VRAS - VR AVATAR STUDIO -">
+  <meta property="og:title" content="閑話休題：写したい景色だけを、フレームに | VRAS 開発日記">
+  <meta property="og:description" content="調整を助ける表示と保存する撮影画像を分け、撮影後はいつもの作業へ戻る既存の仕組みを紹介します。">
+  <meta property="og:url" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-03.html">
+  <meta property="og:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-03-comic.png">
+  <meta property="og:image:width" content="1199">
+  <meta property="og:image:height" content="1312">
+  <meta property="og:image:alt" content="ろひとルミナが撮影用の画面から補助表示を分ける4コマ漫画">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="閑話休題：写したい景色だけを、フレームに">
+  <meta name="twitter:description" content="撮影時の補助表示分離と、撮影後の状態復元を紹介するスポットライト回です。">
+  <meta name="twitter:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-03-comic.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav"><a class="brand" href="../">VRAS</a><nav class="nav-links"><a href="../">トップ</a><a href="./">開発日記</a></nav></div></header>
+<main class="container"><article class="article">
+  <div class="eyebrow">2026.12.03 / Feature Spotlight</div>
+  <h1>閑話休題：写したい景色だけを、フレームに</h1>
+  <p class="lead">撮影中に役立つガイドは残しながら、保存する一枚にはスタジオの景色だけを残す。VRAS にある撮影時の補助表示分離と、撮影後の状態復元を紹介します。</p>
+  <div class="notice">本日は報告期間内の新規コミットが0件だったため、既存機能を紹介する「閑話休題」回です。対象期間は2026-12-02 03:00:00 JSTから2026-12-03 02:59:59 JSTまで、Viewer は <code>main</code>、集計終了時点のHEADは <code>888f754bbba9f267eeea03ee492cb971bf355868</code> です。未コミットのMainScene調整は実績に含めていません。</div>
+  <p class="article-image"><img src="../assets/images/devlog-2026-12-03-comic.png" alt="ろひとルミナが撮影用の画面から補助表示を分ける4コマ漫画" width="1199" height="1312" style="max-width: 100%; height: auto;"></p>
+  <div class="share-actions"><a class="button x-share" href="https://x.com/intent/tweet?text=%E9%96%91%E8%A9%B1%E4%BC%91%E9%A1%8C%EF%BC%9A%E5%86%99%E3%81%97%E3%81%9F%E3%81%84%E6%99%AF%E8%89%B2%E3%81%A0%E3%81%91%E3%82%92%E3%80%81%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0%E3%81%AB&amp;url=https%3A%2F%2Frohi-sketchbook.github.io%2Fvr-avatar-viewer-site%2Fdocs%2Fdevlog%2F2026-12-03.html&amp;hashtags=VRAvatarStudio%2CVRChat" target="_blank" rel="noopener noreferrer" aria-label="この記事をXで共有する"><span aria-hidden="true">𝕏</span> Xで共有</a></div>
+  <h2>撮影のための表示と、作品に残す表示</h2>
+  <p>VRAS では、撮影中にライト操作ガイドなどの Viewer 補助表示を使えます。一方、保存する撮影画像へ補助表示を混ぜないために、撮影用のカメラと表示の適用範囲を分けています。画面で調整を助ける情報と、完成した一枚に残したい景色は、同じ役目ではないからです。</p>
+  <h2>撮影後は、元の作業へ戻る</h2>
+  <p>撮影では一時的な RenderTexture、カメラ設定、効果の適用範囲を扱います。撮影後にそれらを復元することで、次の調整やプレビューに前の撮影状態を持ち越しにくくしています。これは今回新たに実装・公開した機能ではなく、現行仕様として確認できる撮影の境界です。</p>
+  <h2>4コマの話</h2>
+  <p>ろひは構図を整えるためのガイドを見ながら、写真にガイドまで残ってしまうのではと心配します。ルミナは、調整を助ける表示と撮影に使う表示を分ける仕組みを示します。撮影後、フレームに残るのはアバターと景色だけ。最後に、作業のための目印は静かに元の状態へ戻ります。</p>
+  <h2>まとめ</h2>
+  <p>本日は報告期間内の新規コミットが0件だったため、撮影時の補助表示分離と状態復元を扱う feature-spotlight 回として記録しました。未コミットのMainScene調整は対象外です。</p>
+</article></main>
+<footer class="site-footer"><div class="container">© 2026 VRAS - VR AVATAR STUDIO - / ろひのらくがき帳</div></footer>
+</body>
+</html>
