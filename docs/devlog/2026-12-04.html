@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>閑話休題：並べたアバターを、見たい姿に切り替える | VRAS 開発日記</title>
+  <meta name="description" content="複数のアバターを並べ、選択と表示切替を分けて比較しやすくするVRASの既存機能を紹介するスポットライト回です。">
+  <meta name="devlog:type" content="feature-spotlight">
+  <meta name="devlog:feature" content="multi-avatar-placement-selection-and-visibility">
+  <link rel="canonical" href="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-04.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VRAS - VR AVATAR STUDIO -">
+  <meta property="og:title" content="閑話休題：並べたアバターを、見たい姿に切り替える | VRAS 開発日記">
+  <meta property="og:description" content="複数アバターの選択と表示切替を分けて、比較しやすくする既存機能を紹介します。">
+  <meta property="og:url" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-04.html">
+  <meta property="og:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-04-comic.png">
+  <meta property="og:image:width" content="1217">
+  <meta property="og:image:height" content="1293">
+  <meta property="og:image:alt" content="ろひとルミナが複数アバターの選択と表示切替を紹介する4コマ漫画">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="閑話休題：並べたアバターを、見たい姿に切り替える">
+  <meta name="twitter:description" content="複数アバターの選択と表示切替を分けて比較しやすくする既存機能を紹介します。">
+  <meta name="twitter:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-04-comic.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav"><a class="brand" href="../">VRAS</a><nav class="nav-links"><a href="../">トップ</a><a href="./">開発日記</a></nav></div></header>
+<main class="container"><article class="article">
+  <div class="eyebrow">2026.12.04 / Feature Spotlight</div>
+  <h1>閑話休題：並べたアバターを、見たい姿に切り替える</h1>
+  <p class="lead">複数のアバターを並べて比較しながら、確認したい一体を選び、必要な相手だけを表示する。VRAS にある、選択と表示切替を分けた既存の仕組みを紹介します。</p>
+  <div class="notice">本日は報告期間内の新規コミットが0件だったため、既存機能を紹介する「閑話休題」回です。対象期間は2026-12-03 03:00:00 JSTから2026-12-04 02:59:59 JSTまで、Viewer は <code>main</code>、集計終了時点のHEADは <code>888f754bbba9f267eeea03ee492cb971bf355868</code> です。未コミットのMainScene調整は実績に含めていません。</div>
+  <p class="article-image"><img src="../assets/images/devlog-2026-12-04-comic.png" alt="ろひとルミナが複数アバターの選択と表示切替を紹介する4コマ漫画" width="1217" height="1293" style="max-width: 100%; height: auto;"></p>
+  <div class="share-actions"><a class="button x-share" href="https://x.com/intent/tweet?text=%E9%96%91%E8%A9%B1%E4%BC%91%E9%A1%8C%EF%BC%9A%E4%B8%A6%E3%81%B9%E3%81%9F%E3%82%A2%E3%83%90%E3%82%BF%E3%83%BC%E3%82%92%E3%80%81%E8%A6%8B%E3%81%9F%E3%81%84%E5%A7%BF%E3%81%AB%E5%88%87%E3%82%8A%E6%9B%BF%E3%81%88%E3%82%8B&amp;url=https%3A%2F%2Frohi-sketchbook.github.io%2Fvr-avatar-viewer-site%2Fdocs%2Fdevlog%2F2026-12-04.html&amp;hashtags=VRAvatarStudio%2CVRChat" target="_blank" rel="noopener noreferrer" aria-label="この記事をXで共有する"><span aria-hidden="true">𝕏</span> Xで共有</a></div>
+  <h2>並べてから、見たい相手を選ぶ</h2>
+  <p>一人ずつでは見つけにくい違いも、同じスタジオに並べると見比べやすくなります。VRASでは読み込んだアバターを複数配置し、その中から調整したい一体を選択できます。選択、表示切替、削除は別々の操作として扱うため、まず候補を並べてから確認対象を絞れます。</p>
+  <h2>役割を分けて、迷いを減らす</h2>
+  <p>「今はどのアバターを見ているか」と「画面に残しておきたいか」を分けて考えると、比較の途中で視界が散らかりにくくなります。必要なアバターだけを表示し、確かめたい一体を選んで、位置・回転・Scaleや見た目の調整へ進めます。</p>
+  <h2>4コマの話</h2>
+  <p>ろひはスタジオへ複数のアバターを並べ、違いを一度に確認しようとします。ルミナは、選ぶことと表示することは別に扱えると示します。ろひは見たい一体を選んで確認し、最後は比較用に残す相手だけを画面へ置きます。</p>
+  <h2>まとめ</h2>
+  <p>本日は報告期間内の新規コミットが0件だったため、複数アバターの配置・選択・表示切替という既存機能を feature-spotlight 回として記録しました。未コミットのMainScene調整は対象外です。</p>
+</article></main>
+<footer class="site-footer"><div class="container">© 2026 VRAS - VR AVATAR STUDIO - / ろひのらくがき帳</div></footer>
+</body>
+</html>
