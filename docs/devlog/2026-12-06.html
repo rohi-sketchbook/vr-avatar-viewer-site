@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>閑話休題：その表情を、次の一枚へ | VRAS 開発日記</title>
+  <meta name="description" content="BlendShape / Expressionを調整し、対応項目をプリセットとして保存して次の構図へつなぐVRASの既存機能を紹介します。">
+  <meta name="devlog:type" content="feature-spotlight">
+  <meta name="devlog:feature" content="avatar-expression-and-blendshape-presets">
+  <link rel="canonical" href="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-06.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VRAS - VR AVATAR STUDIO -">
+  <meta property="og:title" content="閑話休題：その表情を、次の一枚へ | VRAS 開発日記">
+  <meta property="og:description" content="BlendShape / Expressionを調整し、対応項目をプリセットとして保存して次の構図へつなぐ既存機能を紹介します。">
+  <meta property="og:url" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-06.html">
+  <meta property="og:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-06-comic.png">
+  <meta property="og:image:width" content="1221">
+  <meta property="og:image:height" content="1288">
+  <meta property="og:image:alt" content="ろひとルミナが表情を調整し、プリセットとして保存して次の構図へつなげる4コマ漫画">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="閑話休題：その表情を、次の一枚へ">
+  <meta name="twitter:description" content="BlendShape / Expressionを調整し、対応項目をプリセットとして保存して次の構図へつなぐ既存機能を紹介します。">
+  <meta name="twitter:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-06-comic.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav"><a class="brand" href="../">VRAS</a><nav class="nav-links"><a href="../">トップ</a><a href="./">開発日記</a></nav></div></header>
+<main class="container"><article class="article">
+  <div class="eyebrow">2026.12.06 / Feature Spotlight</div>
+  <h1>閑話休題：その表情を、次の一枚へ</h1>
+  <p class="lead">アバターの表情を少し整えたら、次の構図でもすぐ使いたい。VRASにある、BlendShape / Expressionの調整と対応項目のプリセット保存を紹介します。</p>
+  <div class="notice">本日は報告期間内の新規コミットが0件だったため、既存機能を紹介する「閑話休題」回です。対象期間は2026-12-05 03:00:00 JSTから2026-12-06 02:59:59 JSTまで、Viewer は <code>main</code>、集計終了時点のHEADは <code>888f754bbba9f267eeea03ee492cb971bf355868</code> です。未コミットのMainScene調整は実績に含めていません。</div>
+  <p class="article-image"><img src="../assets/images/devlog-2026-12-06-comic.png" alt="ろひとルミナが表情を調整し、プリセットとして保存して次の構図へつなげる4コマ漫画" width="1221" height="1288" style="max-width: 100%; height: auto;"></p>
+  <div class="share-actions"><a class="button x-share" href="https://x.com/intent/tweet?text=%E9%96%91%E8%A9%B1%E4%BC%91%E9%A1%8C%EF%BC%9A%E3%81%9D%E3%81%AE%E8%A1%A8%E6%83%85%E3%82%92%E3%80%81%E6%AC%A1%E3%81%AE%E4%B8%80%E6%9E%9A%E3%81%B8&amp;url=https%3A%2F%2Frohi-sketchbook.github.io%2Fvr-avatar-viewer-site%2Fdocs%2Fdevlog%2F2026-12-06.html&amp;hashtags=VRAvatarStudio%2CVRChat" target="_blank" rel="noopener noreferrer" aria-label="この記事をXで共有する"><span aria-hidden="true">𝕏</span> Xで共有</a></div>
+  <h2>整えた表情を、次へ持っていく</h2>
+  <p>アバターの表情を少し整えたあと、「この雰囲気を次の撮影でも使いたい」と思うことがあります。VRASでは BlendShape / Expression を調整し、対応項目をプリセットとして保存できます。毎回ゼロから探し直さず、作った表情を次の確認へ持っていけます。</p>
+  <h2>対応する項目を、ひとまとまりに</h2>
+  <p>調整では、アバターが対応している BlendShape / Expression を確認しながら、表情を組み立てます。保存するのは対応項目のプリセットです。表情の方向性を決めたら、次の構図で同じ出発点を呼び戻せます。</p>
+  <h2>元のアバターを直接書き換えない</h2>
+  <p>ここで扱うのは、スタジオ内での調整と、その対応項目のプリセット保存です。元のアバターファイルを直接書き換える操作として説明するものではありません。</p>
+  <h2>4コマの話</h2>
+  <p>ろひは撮影前に笑顔を少し整え、次も同じ表情を使いたいと考えます。ルミナは、対応する BlendShape / Expression を調整してプリセットとして保存できると示します。ろひが保存して呼び戻すと、次の構図でも表情づくりをすぐ始められます。</p>
+  <h2>まとめ</h2>
+  <p>本日は報告期間内の新規コミットが0件だったため、BlendShape / Expressionの調整と対応項目のプリセット保存という既存機能を feature-spotlight 回として記録しました。未コミットのMainScene調整は対象外です。</p>
+</article></main>
+<footer class="site-footer"><div class="container">© 2026 VRAS - VR AVATAR STUDIO - / ろひのらくがき帳</div></footer>
+</body>
+</html>
