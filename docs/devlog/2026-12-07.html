@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>閑話休題：ポーズの左右を、もう一度選べるように | VRAS 開発日記</title>
+  <meta name="description" content="現在のポーズを左右反転し、左右のHumanoid roleとRuntime-owned IK targetを鏡映して反対側の構図を試すVRASの既存機能を紹介します。">
+  <meta name="devlog:type" content="feature-spotlight">
+  <meta name="devlog:feature" content="pose-mirror-with-runtime-ik-targets">
+  <link rel="canonical" href="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-07.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VRAS - VR AVATAR STUDIO -">
+  <meta property="og:title" content="閑話休題：ポーズの左右を、もう一度選べるように | VRAS 開発日記">
+  <meta property="og:description" content="現在のポーズを左右反転し、左右のHumanoid roleとRuntime-owned IK targetを鏡映して反対側の構図を試すVRASの既存機能を紹介します。">
+  <meta property="og:url" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-07.html">
+  <meta property="og:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-07-comic.png">
+  <meta property="og:image:width" content="1254">
+  <meta property="og:image:height" content="1254">
+  <meta property="og:image:alt" content="ろひが左右反転でポーズの反対側の構図を試し、ルミナが鏡映の仕組みを案内する4コマ漫画">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="閑話休題：ポーズの左右を、もう一度選べるように">
+  <meta name="twitter:description" content="現在のポーズを左右反転し、左右のHumanoid roleとRuntime-owned IK targetを鏡映して反対側の構図を試すVRASの既存機能を紹介します。">
+  <meta name="twitter:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-07-comic.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav"><a class="brand" href="../">VRAS</a><nav class="nav-links"><a href="../">トップ</a><a href="./">開発日記</a></nav></div></header>
+<main class="container"><article class="article">
+  <div class="eyebrow">2026.12.07 / Feature Spotlight</div>
+  <h1>閑話休題：ポーズの左右を、もう一度選べるように</h1>
+  <p class="lead">作ったポーズを、反対側の構図でも見てみたい。VRASにある、現在のポーズを左右反転し、Humanoid roleとRuntime-owned IK targetを鏡映する既存機能を紹介します。</p>
+  <div class="notice">本日は報告期間内の新規コミットが0件だったため、既存機能を紹介する「閑話休題」回です。対象期間は2026-12-06 03:00:00 JSTから2026-12-07 02:59:59 JSTまで、Viewer は <code>main</code>、集計終了時点のHEADは <code>888f754bbba9f267eeea03ee492cb971bf355868</code> です。未コミットのMainScene調整は実績に含めていません。</div>
+  <p class="article-image"><img src="../assets/images/devlog-2026-12-07-comic.png" alt="ろひが左右反転でポーズの反対側の構図を試し、ルミナが鏡映の仕組みを案内する4コマ漫画" width="1254" height="1254" style="max-width: 100%; height: auto;"></p>
+  <div class="share-actions"><a class="button x-share" href="https://x.com/intent/tweet?text=%E9%96%91%E8%A9%B1%E4%BC%91%E9%A1%8C%EF%BC%9A%E3%83%9D%E3%83%BC%E3%82%BA%E3%81%AE%E5%B7%A6%E5%8F%B3%E3%82%92%E3%80%81%E3%82%82%E3%81%86%E4%B8%80%E5%BA%A6%E9%81%B8%E3%81%B9%E3%82%8B%E3%82%88%E3%81%86%E3%81%AB&amp;url=https%3A%2F%2Frohi-sketchbook.github.io%2Fvr-avatar-viewer-site%2Fdocs%2Fdevlog%2F2026-12-07.html&amp;hashtags=VRAvatarStudio%2CVRChat" target="_blank" rel="noopener noreferrer" aria-label="この記事をXで共有する"><span aria-hidden="true">𝕏</span> Xで共有</a></div>
+  <h2>片側から、もう一つの構図へ</h2>
+  <p>ポーズを作ってから、「腕を上げる側だけ反対にしたい」と思うことがあります。VRASには、現在のポーズをアバターローカルの左右軸で鏡映する既存のポーズ左右反転があります。左右のHumanoid roleを入れ替え、中央のBoneは鏡映した姿勢へ反映します。</p>
+  <h2>手元の意図も、反対側へ</h2>
+  <p>Runtime-owned IK targetを使っている非対称ポーズでは、既定でそれらも左右を入れ替えて同じ平面で鏡映します。片側から作った構図を出発点に、反対側の見え方を試せます。</p>
+  <h2>アバターファイルを変える操作ではない</h2>
+  <p>ここで扱うのは、現在のポーズを左右反転する既存の操作です。アバターモデルそのものや元のアバターファイルを書き換える説明ではありません。</p>
+  <h2>4コマの話</h2>
+  <p>ろひは片手を上げたポーズを眺め、反対側でも見てみたいと考えます。ルミナは、左右の役割とIK targetを含めて鏡映できることを示します。ろひが左右反転すると、反対側の構図がすぐに現れ、撮影の選択肢がもう一つ増えます。</p>
+  <h2>まとめ</h2>
+  <p>本日は報告期間内の新規コミットが0件だったため、現在のポーズを左右反転する既存機能をfeature-spotlight回として記録しました。未コミットのMainScene調整は対象外です。</p>
+</article></main>
+<footer class="site-footer"><div class="container">© 2026 VRAS - VR AVATAR STUDIO - / ろひのらくがき帳</div></footer>
+</body>
+</html>
