@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>閑話休題：一枚を、ちょうどいい大きさで残す | VRAS 開発日記</title>
+  <meta name="description" content="4つの撮影解像度から選び、透明背景でも保存できるVRASの既存スクリーンショット機能を紹介します。">
+  <meta name="devlog:type" content="feature-spotlight">
+  <meta name="devlog:feature" content="photo-capture-resolution-and-transparent-background">
+  <link rel="canonical" href="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-09.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VRAS - VR AVATAR STUDIO -">
+  <meta property="og:title" content="閑話休題：一枚を、ちょうどいい大きさで残す | VRAS 開発日記">
+  <meta property="og:description" content="4つの撮影解像度から選び、透明背景でも保存できるVRASの既存スクリーンショット機能を紹介します。">
+  <meta property="og:url" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-09.html">
+  <meta property="og:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-09-comic.png">
+  <meta property="og:image:width" content="1312">
+  <meta property="og:image:height" content="1199">
+  <meta property="og:image:alt" content="ろひが撮影解像度を選び、ルミナと透明背景の画像も残せると知る4コマ漫画">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="閑話休題：一枚を、ちょうどいい大きさで残す">
+  <meta name="twitter:description" content="4つの撮影解像度から選び、透明背景でも保存できるVRASの既存スクリーンショット機能を紹介します。">
+  <meta name="twitter:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-09-comic.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav"><a class="brand" href="../">VRAS</a><nav class="nav-links"><a href="../">トップ</a><a href="./">開発日記</a></nav></div></header>
+<main class="container"><article class="article">
+  <div class="eyebrow">2026.12.09 / Feature Spotlight</div>
+  <h1>閑話休題：一枚を、ちょうどいい大きさで残す</h1>
+  <p class="lead">撮った一枚を後で見返すなら、用途に合う大きさで残しておきたいものです。VRASにある、4つの撮影解像度と透明背景キャプチャを扱える既存機能を紹介します。</p>
+  <div class="notice">本日は報告期間内の新規コミットが0件だったため、既存機能を紹介する「閑話休題」回です。対象期間は2026-12-08 03:00:00 JSTから2026-12-09 02:59:59 JSTまで、Viewer は <code>main</code>、集計終了時点のHEADは <code>888f754bbba9f267eeea03ee492cb971bf355868</code> です。未コミットのMainScene調整は実績に含めていません。</div>
+  <p class="article-image"><img src="../assets/images/devlog-2026-12-09-comic.png" alt="ろひが撮影解像度を選び、ルミナと透明背景の画像も残せると知る4コマ漫画" width="1312" height="1199" style="max-width: 100%; height: auto;"></p>
+  <div class="share-actions"><a class="button x-share" href="https://x.com/intent/tweet?text=%E9%96%91%E8%A9%B1%E4%BC%91%E9%A1%8C%EF%BC%9A%E4%B8%80%E6%9E%9A%E3%82%92%E3%80%81%E3%81%A1%E3%82%87%E3%81%86%E3%81%A9%E3%81%84%E3%81%84%E5%A4%A7%E3%81%8D%E3%81%95%E3%81%A7%E6%AE%8B%E3%81%99&amp;url=https%3A%2F%2Frohi-sketchbook.github.io%2Fvr-avatar-viewer-site%2Fdocs%2Fdevlog%2F2026-12-09.html&amp;hashtags=VRAvatarStudio%2CVRChat" target="_blank" rel="noopener noreferrer" aria-label="この記事をXで共有する"><span aria-hidden="true">𝕏</span> Xで共有</a></div>
+  <h2>撮影の前に、残す大きさを決める</h2>
+  <p>VRASでは、撮影解像度を 1280×720、1920×1080、2560×1440、3840×2160 の4つから選べます。普段の確認用から、細部まで大きく見返したい一枚まで、撮影の目的に合わせてあらかじめ決められます。</p>
+  <h2>Photo Cameraで一枚ずつ保存する</h2>
+  <p>撮影時は専用のPhoto Cameraへ一時的に出力し、スクリーンショットとして保存します。同じ名前を重ねない保存パスを作るので、続けて撮った画像も区別して残せます。</p>
+  <h2>背景なしの素材も残せる</h2>
+  <p>透明背景での撮影にも対応しています。背景を含めた完成イメージとは別に、アバターだけを切り出した画像を残しておけば、後から素材として使いたい場面にもつなげられます。</p>
+  <h2>4コマの話</h2>
+  <p>ろひは「あとで大きく見たい」と撮影前に考えます。ルミナが4つの解像度を案内し、ろひは今回の一枚を高解像度で残すことにしました。最後に背景なしでも保存できると知り、次の素材づくりへの選択肢も増えました。</p>
+  <h2>まとめ</h2>
+  <p>本日は報告期間内の新規コミットが0件だったため、撮影解像度の選択と透明背景キャプチャという既存機能をfeature-spotlight回として記録しました。未コミットのMainScene調整は対象外です。</p>
+</article></main>
+<footer class="site-footer"><div class="container">© 2026 VRAS - VR AVATAR STUDIO - / ろひのらくがき帳</div></footer>
+</body>
+</html>
