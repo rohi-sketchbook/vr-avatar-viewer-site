@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>閑話休題：光の選び方で、主役を浮かび上がらせる | VRAS 開発日記</title>
+  <meta name="description" content="既存のスタジオ照明プリセットを使い、撮りたい雰囲気から主役の見せ方を選ぶ機能を紹介します。">
+  <meta name="devlog:type" content="feature-spotlight">
+  <meta name="devlog:feature" content="studio-lighting-presets">
+  <link rel="canonical" href="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-10.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VRAS - VR AVATAR STUDIO -">
+  <meta property="og:title" content="閑話休題：光の選び方で、主役を浮かび上がらせる | VRAS 開発日記">
+  <meta property="og:description" content="既存のスタジオ照明プリセットを使い、撮りたい雰囲気から主役の見せ方を選ぶ機能を紹介します。">
+  <meta property="og:url" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-10.html">
+  <meta property="og:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-10-comic.png">
+  <meta property="og:image:width" content="1261">
+  <meta property="og:image:height" content="1247">
+  <meta property="og:image:alt" content="ろひとルミナがスタジオ照明の雰囲気を選び、アバターの輪郭を見つける4コマ漫画">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="閑話休題：光の選び方で、主役を浮かび上がらせる">
+  <meta name="twitter:description" content="既存のスタジオ照明プリセットを使い、撮りたい雰囲気から主役の見せ方を選ぶ機能を紹介します。">
+  <meta name="twitter:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-10-comic.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav"><a class="brand" href="../">VRAS</a><nav class="nav-links"><a href="../">トップ</a><a href="./">開発日記</a></nav></div></header>
+<main class="container"><article class="article">
+  <div class="eyebrow">2026.12.10 / Feature Spotlight</div>
+  <h1>閑話休題：光の選び方で、主役を浮かび上がらせる</h1>
+  <p class="lead">同じアバターでも、光が変わると写真の印象は大きく変わります。VRASにある、撮りたい雰囲気から選べる既存のスタジオ照明プリセットを紹介します。</p>
+  <div class="notice">本日は報告期間内の新規コミットが0件だったため、既存機能を紹介する「閑話休題」回です。対象期間は2026-12-09 03:00:00 JSTから2026-12-10 02:59:59 JSTまで、Viewer は <code>main</code>、集計終了時点のHEADは <code>888f754bbba9f267eeea03ee492cb971bf355868</code> です。未コミットのMainScene調整は実績に含めていません。</div>
+  <p class="article-image"><img src="../assets/images/devlog-2026-12-10-comic.png" alt="ろひとルミナがスタジオ照明の雰囲気を選び、アバターの輪郭を見つける4コマ漫画" width="1261" height="1247" style="max-width: 100%; height: auto;"></p>
+  <div class="share-actions"><a class="button x-share" href="https://x.com/intent/tweet?text=%E9%96%91%E8%A9%B1%E4%BC%91%E9%A1%8C%EF%BC%9A%E5%85%89%E3%81%AE%E9%81%B8%E3%81%B3%E6%96%B9%E3%81%A7%E3%80%81%E4%B8%BB%E5%BD%B9%E3%82%92%E6%B5%AE%E3%81%8B%E3%81%B3%E4%B8%8A%E3%81%8C%E3%82%89%E3%81%9B%E3%82%8B&amp;url=https%3A%2F%2Frohi-sketchbook.github.io%2Fvr-avatar-viewer-site%2Fdocs%2Fdevlog%2F2026-12-10.html&amp;hashtags=VRAvatarStudio%2CVRChat" target="_blank" rel="noopener noreferrer" aria-label="この記事をXで共有する"><span aria-hidden="true">𝕏</span> Xで共有</a></div>
+  <h2>最初に、光の雰囲気を選ぶ</h2>
+  <p>VRASには、標準、やわらかな人物向け、三点照明、逆光リム、夕景逆光、月明かりのスタジオ照明プリセットがあります。細かな数値を調整する前に、まず撮りたい雰囲気へ近い出発点を選べます。</p>
+  <h2>役割のある光を、まとめて切り替える</h2>
+  <p>プリセットは、スタジオ用のキー・フィル・リム・バック・トップの各ライトを目的に合わせて構成します。輪郭を背景から見つけやすくしたいときも、柔らかな人物写真のように見せたいときも、同じポーズを違う光の中で確かめられます。</p>
+  <h2>「撮りたい」を探すための入口</h2>
+  <p>プリセットは自動で最適な一枚を決めるものではなく、好みの見せ方を探し始めるための入口です。選んだ雰囲気を起点に、必要に応じてスタジオの光をさらに整えられます。</p>
+  <h2>4コマの話</h2>
+  <p>ろひは、同じポーズなのに少し平たく見えると気づきます。ルミナが光の雰囲気から選ぶことを勧め、逆光リムを試すと輪郭がすっと背景から浮かびました。最後は、同じポーズでも光で主役の見え方が変わると納得します。</p>
+  <h2>まとめ</h2>
+  <p>本日は報告期間内の新規コミットが0件だったため、スタジオ照明プリセットという既存機能をfeature-spotlight回として記録しました。未コミットのMainScene調整は対象外です。</p>
+</article></main>
+<footer class="site-footer"><div class="container">© 2026 VRAS - VR AVATAR STUDIO - / ろひのらくがき帳</div></footer>
+</body>
+</html>
