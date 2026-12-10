@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>閑話休題：小道具の大きさを、ちょうどよく戻す | VRAS 開発日記</title>
+  <meta name="description" content="選択中のシーン内アイテムを拡縮し、迷ったら初期の位置・回転・大きさへ戻せる既存操作を紹介します。">
+  <meta name="devlog:type" content="feature-spotlight">
+  <meta name="devlog:feature" content="scene-item-scale-reset">
+  <link rel="canonical" href="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-11.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VRAS - VR AVATAR STUDIO -">
+  <meta property="og:title" content="閑話休題：小道具の大きさを、ちょうどよく戻す | VRAS 開発日記">
+  <meta property="og:description" content="選択中のシーン内アイテムを拡縮し、迷ったら初期の位置・回転・大きさへ戻せる既存操作を紹介します。">
+  <meta property="og:url" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-11.html">
+  <meta property="og:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-11-comic.png">
+  <meta property="og:image:width" content="1302">
+  <meta property="og:image:height" content="1208">
+  <meta property="og:image:alt" content="ろひとルミナが小道具の大きさを調整し、初期状態から構図を選び直す4コマ漫画">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="閑話休題：小道具の大きさを、ちょうどよく戻す">
+  <meta name="twitter:description" content="選択中のシーン内アイテムを拡縮し、迷ったら初期の位置・回転・大きさへ戻せる既存操作を紹介します。">
+  <meta name="twitter:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-11-comic.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav"><a class="brand" href="../">VRAS</a><nav class="nav-links"><a href="../">トップ</a><a href="./">開発日記</a></nav></div></header>
+<main class="container"><article class="article">
+  <div class="eyebrow">2026.12.11 / Feature Spotlight</div>
+  <h1>閑話休題：小道具の大きさを、ちょうどよく戻す</h1>
+  <p class="lead">置いた小道具を少し調整して、迷ったら出発点へ戻る。VRASにある、選択中のシーン内アイテムを拡縮・リセットする既存操作を紹介します。</p>
+  <div class="notice">本日は報告期間内の新規コミットが0件だったため、既存機能を紹介する「閑話休題」回です。対象期間は2026-12-10 03:00:00 JSTから2026-12-11 02:59:59 JSTまで、Viewer は <code>main</code>、集計終了時点のHEADは <code>888f754bbba9f267eeea03ee492cb971bf355868</code> です。未コミットのMainScene調整は実績に含めていません。</div>
+  <p class="article-image"><img src="../assets/images/devlog-2026-12-11-comic.png" alt="ろひとルミナが小道具の大きさを調整し、初期状態から構図を選び直す4コマ漫画" width="1302" height="1208" style="max-width: 100%; height: auto;"></p>
+  <div class="share-actions"><a class="button x-share" href="https://x.com/intent/tweet?text=%E9%96%91%E8%A9%B1%E4%BC%91%E9%A1%8C%EF%BC%9A%E5%B0%8F%E9%81%93%E5%85%B7%E3%81%AE%E5%A4%A7%E3%81%8D%E3%81%95%E3%82%92%E3%80%81%E3%81%A1%E3%82%87%E3%81%86%E3%81%A9%E3%82%88%E3%81%8F%E6%88%BB%E3%81%99&amp;url=https%3A%2F%2Frohi-sketchbook.github.io%2Fvr-avatar-viewer-site%2Fdocs%2Fdevlog%2F2026-12-11.html&amp;hashtags=VRAvatarStudio%2CVRChat" target="_blank" rel="noopener noreferrer" aria-label="この記事をXで共有する"><span aria-hidden="true">𝕏</span> Xで共有</a></div>
+  <h2>選んだ小道具だけを、少しずつ整える</h2>
+  <p>VRASでは、選択中のシーン内アイテムだけを対象に大きさを変えられます。VRでは「縮小」で現在の倍率を0.8倍、「拡大」で1.25倍にし、「原寸」で読み込んだ時点の大きさへ戻せます。ほかのアイテムまで一緒に変えることなく、構図の中の一つを試せます。</p>
+  <h2>迷ったら、追加時の状態へ</h2>
+  <p>大きさだけでなく置き場所や向きまで試して、最初の状態をもう一度見たくなることもあります。シーン内アイテムの位置リセットは、追加時に記録した位置・回転・サイズへまとめて戻します。試行を取り消すためだけでなく、元の見え方を比べ直すための目印になります。</p>
+  <h2>構図を探るための小さな操作</h2>
+  <p>拡縮やリセットは、正解を自動で決める機能ではありません。小道具とアバターの距離感を見ながら、少し変え、戻し、もう一度選ぶための既存操作です。</p>
+  <h2>4コマの話</h2>
+  <p>ろひは、大きすぎる星の小道具に気づきます。ルミナが選んだ小道具だけを調整できると伝え、ろひはちょうどよい大きさを試します。配置まで迷ったときは初期状態へ戻し、出発点を残したまま、もう一度構図を考え始めます。</p>
+  <h2>まとめ</h2>
+  <p>本日は報告期間内の新規コミットが0件だったため、シーン内アイテムの拡縮とリセットという既存機能をfeature-spotlight回として記録しました。未コミットのMainScene調整は対象外です。</p>
+</article></main>
+<footer class="site-footer"><div class="container">© 2026 VRAS - VR AVATAR STUDIO - / ろひのらくがき帳</div></footer>
+</body>
+</html>
