@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>閑話休題：点の景色を、そのままスタジオへ | VRAS 開発日記</title>
+  <meta name="description" content="対応するGaussian PLYをメッシュへ変換せず、背景・静的展示・アイテムとして直接表示する既存機能を紹介します。">
+  <meta name="devlog:type" content="feature-spotlight">
+  <meta name="devlog:feature" content="gaussian-ply-direct-rendering">
+  <link rel="canonical" href="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-13.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VRAS - VR AVATAR STUDIO -">
+  <meta property="og:title" content="閑話休題：点の景色を、そのままスタジオへ | VRAS 開発日記">
+  <meta property="og:description" content="対応するGaussian PLYをメッシュへ変換せず、背景・静的展示・アイテムとして直接表示する既存機能を紹介します。">
+  <meta property="og:url" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-13.html">
+  <meta property="og:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-13-comic.png">
+  <meta property="og:image:width" content="1248">
+  <meta property="og:image:height" content="1260">
+  <meta property="og:image:alt" content="ろひとルミナが点でできた景色をスタジオへ直接表示する4コマ漫画">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="閑話休題：点の景色を、そのままスタジオへ">
+  <meta name="twitter:description" content="対応するGaussian PLYをメッシュへ変換せず、背景・静的展示・アイテムとして直接表示する既存機能を紹介します。">
+  <meta name="twitter:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-13-comic.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav"><a class="brand" href="../">VRAS</a><nav class="nav-links"><a href="../">トップ</a><a href="./">開発日記</a></nav></div></header>
+<main class="container"><article class="article">
+  <div class="eyebrow">2026.12.13 / Feature Spotlight</div>
+  <h1>閑話休題：点の景色を、そのままスタジオへ</h1>
+  <p class="lead">写真のような点の集まりでできた景色を、いつものスタジオに置いてみる。Gaussian PLYを変換せず直接表示する既存機能を紹介します。</p>
+  <div class="notice">本日は報告期間内の新規コミットが0件だったため、既存機能を紹介する「閑話休題」回です。対象期間は2026-12-12 03:00:00 JSTから2026-12-13 02:59:59 JSTまで、Viewerは <code>main</code>、集計終了時点のHEADは <code>888f754bbba9f267eeea03ee492cb971bf355868</code> です。未コミットのMainScene調整は実績に含めていません。</div>
+  <p class="article-image"><img src="../assets/images/devlog-2026-12-13-comic.png" alt="ろひとルミナが点でできた景色をスタジオへ直接表示する4コマ漫画" width="1248" height="1260" style="max-width: 100%; height: auto;"></p>
+  <div class="share-actions"><a class="button x-share" href="https://x.com/intent/tweet?text=%E9%96%91%E8%A9%B1%E4%BC%91%E9%A1%8C%EF%BC%9A%E7%82%B9%E3%81%AE%E6%99%AF%E8%89%B2%E3%82%92%E3%80%81%E3%81%9D%E3%81%AE%E3%81%BE%E3%81%BE%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%AA%E3%81%B8&amp;url=https%3A%2F%2Frohi-sketchbook.github.io%2Fvr-avatar-viewer-site%2Fdocs%2Fdevlog%2F2026-12-13.html&amp;hashtags=VRAvatarStudio%2CVRChat" target="_blank" rel="noopener noreferrer" aria-label="この記事をXで共有する"><span aria-hidden="true">𝕏</span> Xで共有</a></div>
+  <h2>変換せず、Gaussian PLYを表示する</h2>
+  <p>VRASは、対応する3D Gaussian Splatting形式のPLYを三角形メッシュへ変換せずに直接読み込めます。背景、静的展示モデル、シーン内アイテムの用途に分けて扱い、原本は用途別のGaussianフォルダへ保存します。</p>
+  <h2>景色にも、展示にも、アイテムにも</h2>
+  <p>Gaussian PLYは背景として読み込めるほか、静的展示モデルやアイテムとしても使えます。ただし、静的展示モデルは骨・表情・IK・歩行を持たず、Gaussian背景には物理的な床や壁のColliderは自動生成されません。見た目を置いて眺めるための表示です。</p>
+  <h2>できることと、まだ含めないこと</h2>
+  <p>対応するのは標準3DGSのバイナリPLYとPlayCanvas圧縮PLYです。通常の点群PLYやASCII PLYは対象外です。また、現在のVBGやVASにPLYそのものを内包する仕組みではないため、保存したシーンを呼び出す際には外部PLYへの参照が必要です。</p>
+  <h2>4コマの話</h2>
+  <p>ろひは、小さな点でできた景色をスタジオに置けるか考えます。ルミナが変換せず直接表示できると伝えると、点の景色が背景として広がりました。最後は静的な展示や小物としても使えることを、動かない景色として穏やかに確かめます。</p>
+  <h2>まとめ</h2>
+  <p>本日は報告期間内の新規コミットが0件だったため、Gaussian PLYを直接表示する既存機能をfeature-spotlight回として記録しました。未コミットのMainScene調整は対象外です。</p>
+</article></main>
+<footer class="site-footer"><div class="container">© 2026 VRAS - VR AVATAR STUDIO - / ろひのらくがき帳</div></footer>
+</body>
+</html>
