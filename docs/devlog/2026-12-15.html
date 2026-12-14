@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>閑話休題：見せたいパーツだけ、そっと残す | VRAS 開発日記</title>
+  <meta name="description" content="アバターのパーツとマテリアルスロットの表示を切り替え、整えた見せ方をVRAS管理のプリセットとして残せる既存機能を紹介します。">
+  <meta name="devlog:type" content="feature-spotlight">
+  <meta name="devlog:feature" content="avatar-part-and-material-slot-visibility-presets">
+  <link rel="canonical" href="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-15.html">
+  <meta property="og:title" content="閑話休題：見せたいパーツだけ、そっと残す | VRAS 開発日記">
+  <meta property="og:description" content="アバターのパーツとマテリアルスロットの表示を切り替え、整えた見せ方をVRAS管理のプリセットとして残せる既存機能を紹介します。">
+  <meta property="og:url" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-15.html">
+  <meta property="og:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-15-comic.png">
+  <meta property="og:image:width" content="1312">
+  <meta property="og:image:height" content="1199">
+  <meta property="og:image:alt" content="ろひとルミナがアバターのパーツと細かな飾りの見せ方を選び、プリセットとして残す4コマ漫画">
+  <meta property="og:site_name" content="VRAS - VR AVATAR STUDIO -">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="閑話休題：見せたいパーツだけ、そっと残す">
+  <meta name="twitter:description" content="アバターのパーツとマテリアルスロットの表示を切り替え、整えた見せ方をVRAS管理のプリセットとして残せる既存機能を紹介します。">
+  <meta name="twitter:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-15-comic.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav"><a class="brand" href="../">VRAS</a><nav class="nav-links"><a href="../">トップ</a><a href="./">開発日記</a></nav></div></header>
+<main class="container"><article class="article">
+  <div class="eyebrow">2026.12.15 / Feature Spotlight</div>
+  <h1>閑話休題：見せたいパーツだけ、そっと残す</h1>
+  <p class="lead">撮りたい一枚に合わせて、アバターの見せたい部分を選ぶ。VRASにある、パーツとマテリアルスロットの表示を切り替え、その状態をプリセットとして残せる既存機能を紹介します。</p>
+  <div class="notice">本日は報告期間内の新規コミットが0件だったため、既存機能を紹介する「閑話休題」回です。対象期間は2026-12-14 03:00:00 JSTから2026-12-15 02:59:59 JSTまで、Viewer は <code>main</code>、集計終了時点のHEADは <code>888f754bbba9f267eeea03ee492cb971bf355868</code> です。未コミットのMainScene調整は実績に含めていません。</div>
+  <p class="article-image"><img src="../assets/images/devlog-2026-12-15-comic.png" alt="ろひとルミナがアバターのパーツと細かな飾りの見せ方を選び、プリセットとして残す4コマ漫画" width="1312" height="1199" style="max-width: 100%; height: auto;"></p>
+  <div class="share-actions"><a class="button x-share" href="https://x.com/intent/tweet?text=%E9%96%91%E8%A9%B1%E4%BC%91%E9%A1%8C%EF%BC%9A%E8%A6%8B%E3%81%9B%E3%81%9F%E3%81%84%E3%83%91%E3%83%BC%E3%83%84%E3%81%A0%E3%81%91%E3%80%81%E3%81%9D%E3%81%A3%E3%81%A8%E6%AE%8B%E3%81%99&amp;url=https%3A%2F%2Frohi-sketchbook.github.io%2Fvr-avatar-viewer-site%2Fdocs%2Fdevlog%2F2026-12-15.html&amp;hashtags=VRAvatarStudio%2CVRChat" target="_blank" rel="noopener noreferrer" aria-label="この記事をXで共有する"><span aria-hidden="true">𝕏</span> Xで共有</a></div>
+  <h2>パーツごとに、見せ方を選ぶ</h2>
+  <p>VRASでは、読み込んだアバターのレンダラーパーツごとに表示・非表示を切り替えられます。構図や衣装の見え方を確かめたいとき、アバター全体を消すのではなく、確認したいパーツへ視線を集めるための既存操作です。</p>
+  <h2>マテリアルスロット単位の確認も</h2>
+  <p>ひとつのパーツの中でも、マテリアルスロットごとに表示を切り替えられます。細かな装飾や重なりを見比べるときに、必要な見た目だけを残して確認できます。アバターの選択状態を変える説明ではなく、表示の状態を扱う機能です。</p>
+  <h2>選んだ見せ方をプリセットへ</h2>
+  <p>整えたパーツとマテリアルスロットの表示状態は、VRAS管理のプリセットとして保存し、同じアバターへ適用できます。撮影前に決めた見せ方を、次の確認でも呼び出せるようにする既存機能です。</p>
+  <h2>4コマの話</h2>
+  <p>まず、ろひが衣装の重なりを見比べたいと気づきます。ルミナがパーツごとの見せ方を並べ、細かな飾りも確認できると分かりました。最後は、選んだ見せ方を「お気に入り」として次へ残します。</p>
+  <h2>まとめ</h2>
+  <p>本日は報告期間内の新規コミットが0件だったため、アバターのパーツ／マテリアルスロット表示とプリセットという既存機能をfeature-spotlight回として記録しました。未コミットのMainScene調整は対象外です。</p>
+</article></main>
+<footer class="site-footer"><div class="container">© 2026 VRAS - VR AVATAR STUDIO - / ろひのらくがき帳</div></footer>
+</body>
+</html>
