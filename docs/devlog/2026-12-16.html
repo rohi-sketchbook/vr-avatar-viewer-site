@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>閑話休題：空模様を、撮りたい一枚へ | VRAS 開発日記</title>
+  <meta name="description" content="背景本来の見た目を保ちながら、空・Skyboxと雲・霧・雨や雪などの天候レイヤーを撮影向けに選べる既存機能を紹介します。">
+  <meta name="devlog:type" content="feature-spotlight">
+  <meta name="devlog:feature" content="studio-environment-weather-layer">
+  <link rel="canonical" href="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-16.html">
+  <meta property="og:title" content="閑話休題：空模様を、撮りたい一枚へ | VRAS 開発日記">
+  <meta property="og:description" content="背景本来の見た目を保ちながら、空・Skyboxと雲・霧・雨や雪などの天候レイヤーを撮影向けに選べる既存機能を紹介します。">
+  <meta property="og:url" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-16.html">
+  <meta property="og:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-16-comic.png">
+  <meta property="og:image:width" content="1234">
+  <meta property="og:image:height" content="1275">
+  <meta property="og:image:alt" content="ろひとルミナが背景を保ったまま空と天候レイヤーを選び、雨と霧の雰囲気で撮影する4コマ漫画">
+  <meta property="og:site_name" content="VRAS - VR AVATAR STUDIO -">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="閑話休題：空模様を、撮りたい一枚へ">
+  <meta name="twitter:description" content="背景本来の見た目を保ちながら、空・Skyboxと雲・霧・雨や雪などの天候レイヤーを撮影向けに選べる既存機能を紹介します。">
+  <meta name="twitter:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-16-comic.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav"><a class="brand" href="../">VRAS</a><nav class="nav-links"><a href="../">トップ</a><a href="./">開発日記</a></nav></div></header>
+<main class="container"><article class="article">
+  <div class="eyebrow">2026.12.16 / Feature Spotlight</div>
+  <h1>閑話休題：空模様を、撮りたい一枚へ</h1>
+  <p class="lead">同じ背景でも、空と天候が変われば写真の空気は変わります。VRASにある、背景を保ったまま撮影の雰囲気を選ぶ既存機能を紹介します。</p>
+  <div class="notice">本日は報告期間内の新規コミットが0件だったため、既存機能を紹介する「閑話休題」回です。対象期間は2026-12-15 03:00:00 JSTから2026-12-16 02:59:59 JSTまで、Viewer は <code>main</code>、集計終了時点のHEADは <code>888f754bbba9f267eeea03ee492cb971bf355868</code> です。未コミットのMainScene調整は実績に含めていません。</div>
+  <p class="article-image"><img src="../assets/images/devlog-2026-12-16-comic.png" alt="ろひとルミナが背景を保ったまま空と天候レイヤーを選び、雨と霧の雰囲気で撮影する4コマ漫画" width="1234" height="1275" style="max-width: 100%; height: auto;"></p>
+  <div class="share-actions"><a class="button x-share" href="https://x.com/intent/tweet?text=%E9%96%91%E8%A9%B1%E4%BC%91%E9%A1%8C%EF%BC%9A%E7%A9%BA%E6%A8%A1%E6%A7%98%E3%82%92%E3%80%81%E6%92%AE%E3%82%8A%E3%81%9F%E3%81%84%E4%B8%80%E6%9E%9A%E3%81%B8&amp;url=https%3A%2F%2Frohi-sketchbook.github.io%2Fvr-avatar-viewer-site%2Fdocs%2Fdevlog%2F2026-12-16.html&amp;hashtags=VRAvatarStudio%2CVRChat" target="_blank" rel="noopener noreferrer" aria-label="この記事をXで共有する"><span aria-hidden="true">𝕏</span> Xで共有</a></div>
+  <h2>背景を保ったまま、空の見せ方を選ぶ</h2>
+  <p>VRASでは、背景アセット本来の見た目を使う「オリジナル」のほか、物理的な空・天候、選択したSkyboxを撮影の環境として選べます。背景そのものを別のモデルへ置き換えるのではなく、撮りたい一枚に合わせて空の印象を考え始めるための既存操作です。</p>
+  <h2>Skyboxに、天候レイヤーを重ねる</h2>
+  <p>選んだSkyboxには、雲・霧・雨・雪などの天候レイヤーを重ねられます。空の画像と天候表現は排他的ではなく、穏やかな雨や霧を足して、同じ場所を別の空気で見せることができます。</p>
+  <h2>景色を壊さず、雰囲気を選ぶ</h2>
+  <p>この操作は背景モデル、Lightmap、Probeを置き換えるものではありません。背景の土台を保ちながら、空模様を撮影の見せ方として選ぶための機能です。どの空気が一枚に合うかは、そこから自分で決められます。</p>
+  <h2>4コマの話</h2>
+  <p>ろひは、いつもの背景を雨の空気で撮りたいと考えます。ルミナが背景を残したまま空と天候を選べると伝えると、同じ景色に雨と霧が重なりました。最後は、背景を壊さず空模様だけ選べることを確かめます。</p>
+  <h2>まとめ</h2>
+  <p>本日は報告期間内の新規コミットが0件だったため、空・Skyboxと天候レイヤーを撮影向けに選ぶ既存機能をfeature-spotlight回として記録しました。未コミットのMainScene調整は対象外です。</p>
+</article></main>
+<footer class="site-footer"><div class="container">© 2026 VRAS - VR AVATAR STUDIO - / ろひのらくがき帳</div></footer>
+</body>
+</html>
