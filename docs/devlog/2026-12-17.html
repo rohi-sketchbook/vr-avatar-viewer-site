@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>閑話休題：VCIの景色を、スタジオに招く | VRAS 開発日記</title>
+  <meta name="description" content="VCIを別形式へ変換せず、ローカルの背景またはシーン内アイテムとして直接扱うVRASの既存機能を紹介します。">
+  <meta name="devlog:type" content="feature-spotlight">
+  <meta name="devlog:feature" content="vci-runtime-background-and-item-load">
+  <link rel="canonical" href="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-17.html">
+  <meta property="og:title" content="閑話休題：VCIの景色を、スタジオに招く | VRAS 開発日記">
+  <meta property="og:description" content="VCIを別形式へ変換せず、ローカルの背景またはシーン内アイテムとして直接扱うVRASの既存機能を紹介します。">
+  <meta property="og:url" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-17.html">
+  <meta property="og:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-17-comic.png">
+  <meta property="og:image:width" content="1214">
+  <meta property="og:image:height" content="1295">
+  <meta property="og:image:alt" content="ろひとルミナがVCIの庭園を背景と小道具としてスタジオに招く4コマ漫画">
+  <meta property="og:site_name" content="VRAS - VR AVATAR STUDIO -">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="閑話休題：VCIの景色を、スタジオに招く">
+  <meta name="twitter:description" content="VCIを別形式へ変換せず、ローカルの背景またはシーン内アイテムとして直接扱うVRASの既存機能を紹介します。">
+  <meta name="twitter:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-17-comic.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav"><a class="brand" href="../">VRAS</a><nav class="nav-links"><a href="../">トップ</a><a href="./">開発日記</a></nav></div></header>
+<main class="container"><article class="article">
+  <div class="eyebrow">2026.12.17 / Feature Spotlight</div>
+  <h1>閑話休題：VCIの景色を、スタジオに招く</h1>
+  <p class="lead">同じスタジオでも、置くものや背景が変わると、撮りたい場面の入口も変わります。VCIをローカルの背景またはシーン内アイテムとして直接扱う既存機能を紹介します。</p>
+  <div class="notice">本日は報告期間内の新規コミットが0件だったため、既存機能を紹介する「閑話休題」回です。対象期間は2026-12-16 03:00:00 JSTから2026-12-17 02:59:59 JSTまで、Viewerは <code>main</code>、集計終了時点のHEADは <code>888f754bbba9f267eeea03ee492cb971bf355868</code> です。未コミットのMainScene調整は実績に含めていません。</div>
+  <p class="article-image"><img src="../assets/images/devlog-2026-12-17-comic.png" alt="ろひとルミナがVCIの庭園を背景と小道具としてスタジオに招く4コマ漫画" width="1214" height="1295" style="max-width: 100%; height: auto;"></p>
+  <div class="share-actions"><a class="button x-share" href="https://x.com/intent/tweet?text=%E9%96%91%E8%A9%B1%E4%BC%91%E9%A1%8C%EF%BC%9AVCI%E3%81%AE%E6%99%AF%E8%89%B2%E3%82%92%E3%80%81%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%AA%E3%81%AB%E6%8B%9B%E3%81%8F&amp;url=https%3A%2F%2Frohi-sketchbook.github.io%2Fvr-avatar-viewer-site%2Fdocs%2Fdevlog%2F2026-12-17.html&amp;hashtags=VRAvatarStudio%2CVRChat" target="_blank" rel="noopener noreferrer" aria-label="この記事をXで共有する"><span aria-hidden="true">𝕏</span> Xで共有</a></div>
+  <h2>VCIを、変換せずに置く</h2>
+  <p>VRASは <code>.vci</code> を、別形式へ変換せずにランタイムで読み込みます。VCIは背景としても、シーン内のアイテムとしても扱えます。背景用の原本は <code>UserData/Backgrounds/VCI</code>、アイテム用の原本は <code>UserData/Items/VCI</code> に分けて保持します。</p>
+  <h2>景色にも、小道具にも</h2>
+  <p>VCIを背景にすると、スタジオの場所そのものを選ぶ入口になります。アイテムとして読み込めば、シーンの中に置いて見せ方を考えられます。対応するSubItem、Transform、Material、Animation、Audioなどは、VRASのローカル互換機能として扱われます。</p>
+  <h2>ローカルのスタジオで楽しむ</h2>
+  <p>VRASのVCI互換はVirtualCastのオンライン空間を再現するものではありません。ネットワーク所有権、他参加者との状態同期、メッセージ配送、OSC、StreamCameraは対象外です。手元のスタジオで、背景や小道具として楽しむための既存機能です。</p>
+  <h2>4コマの話</h2>
+  <p>ろひは小さなVCIの景色をいつものスタジオに置けるか考えます。ルミナがVCIのまま背景にもアイテムにもできると伝えると、景色は二人のそばに広がりました。最後は、ローカルのスタジオで好きな場所を組み立てて遊べることを確かめます。</p>
+  <h2>まとめ</h2>
+  <p>本日は報告期間内の新規コミットが0件だったため、VCIをローカルの背景・シーン内アイテムとして直接読み込む既存機能をfeature-spotlight回として記録しました。未コミットのMainScene調整は対象外です。</p>
+</article></main>
+<footer class="site-footer"><div class="container">© 2026 VRAS - VR AVATAR STUDIO - / ろひのらくがき帳</div></footer>
+</body>
+</html>
