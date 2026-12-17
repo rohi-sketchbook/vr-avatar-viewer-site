@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>閑話休題：見え方を、好きな表現で選ぶ | VRAS 開発日記</title>
+  <meta name="description" content="VRASで既に使える4つのアバター描画モードと、原本を壊さないMaterial切替を紹介します。">
+  <meta name="devlog:type" content="feature-spotlight">
+  <meta name="devlog:feature" content="avatar-rendering-modes-material-compatibility">
+  <link rel="canonical" href="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-18.html">
+  <meta property="og:title" content="閑話休題：見え方を、好きな表現で選ぶ | VRAS 開発日記">
+  <meta property="og:description" content="VRASで既に使える4つのアバター描画モードと、原本を壊さないMaterial切替を紹介します。">
+  <meta property="og:url" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/devlog/2026-12-18.html">
+  <meta property="og:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-18-comic.png">
+  <meta property="og:image:width" content="1312">
+  <meta property="og:image:height" content="1199">
+  <meta property="og:image:alt" content="ろひとルミナが4つの描画モードからアバターの見え方を選ぶ4コマ漫画">
+  <meta property="og:site_name" content="VRAS - VR AVATAR STUDIO -">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="閑話休題：見え方を、好きな表現で選ぶ">
+  <meta name="twitter:description" content="VRASで既に使える4つのアバター描画モードと、原本を壊さないMaterial切替を紹介します。">
+  <meta name="twitter:image" content="https://rohi-sketchbook.github.io/vr-avatar-viewer-site/docs/assets/images/devlog-2026-12-18-comic.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav"><a class="brand" href="../">VRAS</a><nav class="nav-links"><a href="../">トップ</a><a href="./">開発日記</a></nav></div></header>
+<main class="container"><article class="article">
+  <div class="eyebrow">2026.12.18 / Feature Spotlight</div>
+  <h1>閑話休題：見え方を、好きな表現で選ぶ</h1>
+  <p class="lead">同じアバターでも、光への反応や輪郭の見え方で印象は変わります。今回は、VRASですでに使える4つの描画モードを紹介します。</p>
+  <div class="notice">本日は報告期間内の新規コミットが0件だったため、既存機能を紹介する「閑話休題」回です。対象期間は2026-12-17 03:00:00 JSTから2026-12-18 02:59:59 JSTまで、Viewerは <code>main</code>、集計終了時点のHEADは <code>888f754bbba9f267eeea03ee492cb971bf355868</code> です。未コミットのMainScene調整は実績に含めていません。</div>
+  <p class="article-image"><img src="../assets/images/devlog-2026-12-18-comic.png" alt="ろひとルミナが4つの描画モードからアバターの見え方を選ぶ4コマ漫画" width="1312" height="1199" style="max-width: 100%; height: auto;"></p>
+  <div class="share-actions"><a class="button x-share" href="https://x.com/intent/tweet?text=%E9%96%91%E8%A9%B1%E4%BC%91%E9%A1%8C%EF%BC%9A%E8%A6%8B%E3%81%88%E6%96%B9%E3%82%92%E3%80%81%E5%A5%BD%E3%81%8D%E3%81%AA%E8%A1%A8%E7%8F%BE%E3%81%A7%E9%81%B8%E3%81%B6&amp;url=https%3A%2F%2Frohi-sketchbook.github.io%2Fvr-avatar-viewer-site%2Fdocs%2Fdevlog%2F2026-12-18.html&amp;hashtags=VRAvatarStudio%2CVRChat" target="_blank" rel="noopener noreferrer" aria-label="この記事をXで共有する"><span aria-hidden="true">𝕏</span> Xで共有</a></div>
+  <h2>四つの見え方</h2>
+  <p>VRASのアバター描画には、<strong>Original</strong>、<strong>Common Lit</strong>、<strong>Common Toon</strong>、<strong>PotaToon</strong>の4モードがあります。Originalは作者側のマテリアル表現を優先してViewer向けに復元します。Common Litはスタジオのライトや環境光になじむ立体的な表示、Common Toonはアバター間で安定したセル調、PotaToonは顔・目・キャラクターシャドウなどを含むPotaToon表現を目指す選択肢です。</p>
+  <h2>元のデータを壊さず切り替える</h2>
+  <p>これは原本のVRMやVABを書き換える機能ではありません。読み込み後にモードごとのRuntime Materialを一時生成して差し替え、Originalへ戻すとSource Materialへ復帰します。複雑な材質や安全に意味を移せない材質は、無理に単一の表現へそろえずOriginal fallbackを優先します。</p>
+  <h2>4コマの話</h2>
+  <p>ろひは同じアバターの二つの見え方を並べて、撮りたい一枚に合う表現を考えます。ルミナは4モードを「保存データを壊さない着せ替え」のように紹介。二人は光になじむLitとセル調のToonを見比べ、最後はその日の景色に合う一つを選びます。</p>
+  <h2>まとめ</h2>
+  <p>本日は報告期間内の新規コミットが0件だったため、既存の描画モード・Material互換機能をfeature-spotlight回として記録しました。新規実装やリリースの報告ではありません。</p>
+</article></main>
+<footer class="site-footer"><div class="container">© 2026 VRAS - VR AVATAR STUDIO - / ろひのらくがき帳</div></footer>
+</body>
+</html>
